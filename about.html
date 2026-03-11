@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - DubaiMM</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="auth.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">DubaiMM</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="food.html">Food</a>
+                <a href="guide.html">Guide</a>
+                <a href="about.html" class="active">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <div id="unauthNav" style="display: flex; gap: 12px;">
+                    <a href="auth.html" class="btn btn-outline nav-btn">Log In</a>
+                    <a href="auth.html?mode=signup" class="btn btn-dark nav-btn">Sign Up</a>
+                </div>
+                <div id="authNav" style="display: none; gap: 12px;">
+                    <a href="dashboard.html" class="btn btn-outline nav-btn" style="border-width: 2px;">User
+                        Dashboard</a>
+                    <button class="btn btn-danger nav-btn" onclick="logout(event)">Logout</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-nav-panel">
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="food.html">Food</a>
+            <a href="guide.html">Guide</a>
+            <a href="about.html" class="active">About</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <div id="mobileUnauthNav" style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="auth.html" class="btn btn-outline w-full">Log In</a>
+                <a href="auth.html?mode=signup" class="btn btn-dark w-full">Sign Up</a>
+            </div>
+            <div id="mobileAuthNav" style="display: none; flex-direction: column; gap: 12px;">
+                <a href="dashboard.html" class="btn btn-outline w-full">Dashboard</a>
+                <button class="btn btn-danger w-full" onclick="logout(event)">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero / Mission Section -->
+    <header class="about-hero animate-fade-in-up">
+        <h1 class="about-hero-title">Our Mission</h1>
+        <p class="about-hero-text">
+            Moving to a new country is challenging, and finding a community that feels like home is even harder. Dubai
+            Myanmar Hub was created to bridge the gap for Myanmar expats living in the UAE. We focus on safe
+            accommodation
+            and authentic home-cooked meals, keeping the platform simple and community-driven.
+        </p>
+        <div class="about-hero-image-wrap delay-1 animate-fade-in-up">
+            <img src="hero-community.png" alt="DubaiMM Community" class="about-hero-image" />
+        </div>
+    </header>
+
+    <!-- Timeline / How It Works -->
+    <section class="timeline-section animate-fade-in-up delay-2">
+        <div class="text-center">
+            <h2 class="section-title">How it Works</h2>
+            <p class="section-subtitle">A simple, transparent process built on trust.</p>
+        </div>
+
+        <div class="timeline-grid">
+            <div class="timeline-card">
+                <div class="timeline-icon-wrap">
+                    <i data-lucide="search"></i>
+                </div>
+                <h3>1. Browse & Connect</h3>
+                <p>Find the room or food you like. Request a booking and connect directly with the owner via WhatsApp or
+                    Phone.</p>
+            </div>
+
+            <div class="timeline-card" style="transition-delay: 0.1s;">
+                <div class="timeline-icon-wrap">
+                    <i data-lucide="banknote"></i>
+                </div>
+                <h3>2. Cash on Delivery</h3>
+                <p>To keep things simple and trustworthy, all food orders are Cash on Delivery (COD). Pay only when your
+                    food arrives.</p>
+            </div>
+
+            <div class="timeline-card" style="transition-delay: 0.2s;">
+                <div class="timeline-icon-wrap">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h3>3. Community First</h3>
+                <p>We rely on our community to maintain quality. Only verified and trusted owners can post listings to
+                    our platform.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark Community Stats Section -->
+    <section class="section-dark animate-fade-in-up">
+        <div class="container dark-container text-center">
+            <h2 class="section-title text-white">About Our Community</h2>
+            <p class="about-text">
+                We're growing every day, connecting more expats to cozy homes and delicious, authentic meals across
+                Dubai.
+            </p>
+
+            <div class="stats-grid mt-4">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Active Listings</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Verified Owners</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Community Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section class="founders-section animate-fade-in-up">
+        <div class="container">
+            <h2 class="section-title">Meet the Founders</h2>
+            <p class="section-subtitle">The team dedicated to bringing the Myanmar community together.</p>
+
+            <div class="founders-grid">
+                <!-- Founder 1 -->
+                <div class="founder-card">
+                    <img src="founder-1.png" alt="Founder" class="founder-image">
+                    <div class="founder-info">
+                        <h3 class="founder-name">Aung Kyaw</h3>
+                        <div class="founder-role">Co-Founder & CEO</div>
+                        <p class="founder-bio">With over 8 years in Dubai real estate, Aung saw the need for a trusted
+                            platform where fellow expats could easily find safe and affordable accommodation.</p>
+                    </div>
+                </div>
+
+                <!-- Founder 2 -->
+                <div class="founder-card" style="transition-delay: 0.1s;">
+                    <img src="founder-2.png" alt="Founder" class="founder-image">
+                    <div class="founder-info">
+                        <h3 class="founder-name">Su Myat</h3>
+                        <div class="founder-role">Co-Founder & Community Lead</div>
+                        <p class="founder-bio">Su is passionate about creating a sense of belonging. She ensures every
+                            owner on DubaiMM meets our community standards for safety and quality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer container">
+        <div class="footer-logo">DubaiMM</div>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 Dubai Myanmar Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
+
+

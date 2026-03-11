@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guide - DubaiMM</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="auth.js"></script>
+
+    <style>
+        .page-header {
+            padding: 60px 24px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .guide-grid-container {
+            padding-bottom: 80px;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 60px 24px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: var(--border-radius-lg);
+        }
+
+        .cta-title {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .cta-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">DubaiMM</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="food.html">Food</a>
+                <a href="guide.html" class="active">Guide</a>
+                <a href="about.html">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <div id="unauthNav" style="display: flex; gap: 12px;">
+                    <a href="auth.html" class="btn btn-outline nav-btn">Log In</a>
+                    <a href="auth.html?mode=signup" class="btn btn-dark nav-btn">Sign Up</a>
+                </div>
+                <div id="authNav" style="display: none; gap: 12px;">
+                    <a href="dashboard.html" class="btn btn-outline nav-btn" style="border-width: 2px;">User
+                        Dashboard</a>
+                    <button class="btn btn-danger nav-btn" onclick="logout(event)">Logout</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-nav-panel">
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="food.html">Food</a>
+            <a href="guide.html" class="active">Guide</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <div id="mobileUnauthNav" style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="auth.html" class="btn btn-outline w-full">Log In</a>
+                <a href="auth.html?mode=signup" class="btn btn-dark w-full">Sign Up</a>
+            </div>
+            <div id="mobileAuthNav" style="display: none; flex-direction: column; gap: 12px;">
+                <a href="dashboard.html" class="btn btn-outline w-full">Dashboard</a>
+                <button class="btn btn-danger w-full" onclick="logout(event)">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header animate-fade-in-up">
+        <h1 class="page-title">How It Works</h1>
+        <p class="page-subtitle">Your simple guide to finding the perfect room or sharing your space and food with the
+            community.</p>
+    </header>
+
+    <!-- Guide Grid -->
+    <section class="container guide-grid-container pt-0">
+        <div class="grid grid-3">
+            <!-- Step 1 -->
+            <div class="card-guide animate-fade-in-up delay-1">
+                <div class="guide-step">1</div>
+                <div class="guide-icon"><i data-lucide="user-plus"></i></div>
+                <h3>Create an Account</h3>
+                <p>Sign up for a free user account to start exploring available rooms and food listings in Dubai.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="card-guide animate-fade-in-up delay-2">
+                <div class="guide-step">2</div>
+                <div class="guide-icon"><i data-lucide="search"></i></div>
+                <h3>Browse Rooms or Foods</h3>
+                <p>Use our search and filter tools to find the perfect accommodation or homemade meals.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="card-guide animate-fade-in-up delay-3">
+                <div class="guide-step">3</div>
+                <div class="guide-icon"><i data-lucide="eye"></i></div>
+                <h3>View Details</h3>
+                <p>Check out photos, amenities, prices, and reviews for each listing to make an informed decision.</p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="card-guide animate-fade-in-up delay-4">
+                <div class="guide-step">4</div>
+                <div class="guide-icon"><i data-lucide="message-square"></i></div>
+                <h3>Contact Owner</h3>
+                <p>Send a direct message to the owner to ask questions, request a viewing, or place an order.</p>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="card-guide animate-fade-in-up delay-5">
+                <div class="guide-step">5</div>
+                <div class="guide-icon"><i data-lucide="shield-check"></i></div>
+                <h3>Safety Tips</h3>
+                <p>Always verify listings in person before making payments. Read our community guidelines for a safe
+                    experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container animate-fade-in-up delay-6">
+        <div class="cta-section">
+            <h2 class="cta-title">Ready to get started?</h2>
+            <p class="cta-subtitle">Join thousands of users finding their perfect home and meals in Dubai.</p>
+            <a href="rooms.html" class="btn btn-dark btn-lg btn-pill"
+                style="display: inline-flex; text-decoration: none;">Browse Rooms</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer container">
+        <div class="footer-logo">DubaiMM</div>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 Dubai Myanmar Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
+
+

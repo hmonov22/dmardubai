@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room Details - DubaiMM</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="auth.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">DubaiMM</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html" class="active">Rooms</a>
+                <a href="food.html">Food</a>
+                <a href="guide.html">Guide</a>
+                <a href="about.html">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <div id="unauthNav" style="display: flex; gap: 12px;">
+                    <a href="auth.html" class="btn btn-outline nav-btn">Log In</a>
+                    <a href="auth.html?mode=signup" class="btn btn-dark nav-btn">Sign Up</a>
+                </div>
+                <div id="authNav" style="display: none; gap: 12px;">
+                    <a href="dashboard.html" class="btn btn-outline nav-btn" style="border-width: 2px;">User
+                        Dashboard</a>
+                    <button class="btn btn-danger nav-btn" onclick="logout(event)">Logout</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-nav-panel">
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html" class="active">Rooms</a>
+            <a href="food.html">Food</a>
+            <a href="guide.html">Guide</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <div id="mobileUnauthNav" style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="auth.html" class="btn btn-outline w-full">Log In</a>
+                <a href="auth.html?mode=signup" class="btn btn-dark w-full">Sign Up</a>
+            </div>
+            <div id="mobileAuthNav" style="display: none; flex-direction: column; gap: 12px;">
+                <a href="dashboard.html" class="btn btn-outline w-full">Dashboard</a>
+                <button class="btn btn-danger w-full" onclick="logout(event)">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Details Section -->
+    <main class="details-page-creative">
+
+        <!-- Expanded Hero Image -->
+        <div class="details-hero animate-fade-in-up">
+            <a href="rooms.html" class="back-link-floating">
+                <i data-lucide="arrow-left"></i> Back
+            </a>
+            <img src="room_master.png" alt="Master Bedroom">
+        </div>
+
+        <!-- Floating Info Panel -->
+        <div class="details-creative-grid">
+            <div class="info-panel-glass animate-fade-in-up delay-2">
+
+                <div class="info-left">
+                    <div class="details-meta-row" style="margin-bottom: 16px;">
+                        <div class="details-badges">
+                            <span class="pill pill-light">Master Room</span>
+                            <span class="badge badge-green">Available</span>
+                        </div>
+                    </div>
+
+                    <h1 class="details-title" style="font-size: 36px; margin-bottom: 8px;">Master Bedroom in Marina</h1>
+                    <div class="details-location"
+                        style="color: var(--text-muted); font-size: 16px; margin-bottom: 32px; display: flex; align-items: center; gap: 6px;">
+                        <i data-lucide="map-pin"></i> Dubai Marina
+                    </div>
+
+                    <div class="description-box" style="padding: 0; box-shadow: none; background: transparent;">
+                        <h3 style="font-size: 20px; margin-bottom: 12px;">Description</h3>
+                        <p style="color: var(--text-muted); line-height: 1.6;">No description provided for this room.
+                            This is a placeholder description to show how the text will flow in this new creative
+                            layout. It looks much more premium and airy.</p>
+                    </div>
+                </div>
+
+                <div class="info-right">
+                    <div class="details-price" style="font-size: 32px; margin-bottom: 24px;">3500 AED<span
+                            style="font-size: 14px; color: var(--text-muted); font-weight: 400;">/month</span></div>
+
+                    <button class="btn btn-dark btn-request-large w-full"
+                        style="padding: 16px; font-size: 16px;">Request Room</button>
+                    <p class="request-note" style="text-align: center; margin-top: 12px; font-size: 12px;">No payment
+                        required until you meet the owner.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer container" style="margin-top: auto;">
+        <div class="footer-logo">DubaiMM</div>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 Dubai Myanmar Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+
+    <!-- Room Request Modal -->
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirm Room Request</h2>
+                <button class="modal-close" onclick="closeModal()"><i data-lucide="x"></i></button>
+            </div>
+
+            <div class="modal-room-preview">
+                <img src="room_master.png" alt="Room"
+                    class="m-preview-img">
+                <div class="m-preview-info">
+                    <div class="m-preview-title">Master Bedroom in Marina</div>
+                    <div class="m-preview-price">3500 AED</div>
+                </div>
+            </div>
+
+            <div class="modal-rent-row">
+                <span class="modal-rent-label">Monthly Rent:</span>
+                <span class="modal-rent-value">3500 AED</span>
+            </div>
+
+            <div class="modal-details-section">
+                <div class="modal-details-title">Your details to be shared with the owner:</div>
+                <div class="modal-details-card">
+                    <div class="modal-detail-item">
+                        <i data-lucide="user"></i> Mg Kaung
+                    </div>
+                    <div class="modal-detail-item">
+                        <i data-lucide="phone"></i> 09425875634
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-dark" onclick="openSuccessModal()">Send Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content modal-success-content">
+            <div class="success-icon-wrap">
+                <i data-lucide="check-circle"></i>
+            </div>
+            <h2 class="modal-success-title">Request Sent!</h2>
+            <p class="modal-success-desc">Your request has been sent to the owner.<br>They will contact you soon.</p>
+            <button class="btn btn-dark w-full" onclick="closeSuccessModal()">Great, Thanks!</button>
+        </div>
+    </div>
+
+    <script>
+        let currentRequestBtn = null;
+
+        function openModal(btnElement) {
+            currentRequestBtn = btnElement;
+            document.getElementById('requestModal').classList.add('active');
+            lucide.createIcons();
+        }
+        function closeModal() {
+            document.getElementById('requestModal').classList.remove('active');
+        }
+
+        function openSuccessModal() {
+            closeModal();
+            document.getElementById('successModal').classList.add('active');
+            lucide.createIcons();
+
+            if (currentRequestBtn) {
+                currentRequestBtn.innerText = "Requested";
+                currentRequestBtn.classList.remove('btn-dark');
+                currentRequestBtn.classList.add('btn-requested');
+                currentRequestBtn.onclick = (e) => e.preventDefault();
+            }
+            localStorage.setItem('roomRequested', 'true');
+        }
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        document.getElementById('requestModal')?.addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        document.getElementById('successModal')?.addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeSuccessModal();
+            }
+        });
+
+        // Attach to all request buttons
+        function updateRoomButtons() {
+            const requestBtns = document.querySelectorAll('.card-actions .btn-dark, .request-action-area .btn-dark, .info-right .btn-dark, .card-actions .btn-requested, .request-action-area .btn-requested, .info-right .btn-requested');
+            const isRequested = localStorage.getItem('roomRequested') === 'true';
+            const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+
+            requestBtns.forEach((btn) => {
+                if (isAuthenticated && isRequested) {
+                    btn.innerText = "Requested";
+                    btn.classList.remove('btn-dark');
+                    btn.classList.add('btn-requested');
+                    btn.onclick = (e) => e.preventDefault();
+                } else {
+                    btn.innerText = "Request Room";
+                    btn.classList.remove('btn-requested');
+                    btn.classList.add('btn-dark');
+                    btn.onclick = (e) => {
+                        e.preventDefault();
+                        if (!isAuthenticated) {
+                            window.location.href = 'auth.html';
+                        } else {
+                            openModal(btn);
+                        }
+                    };
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', updateRoomButtons);
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'roomRequested') {
+                updateRoomButtons();
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+

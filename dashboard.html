@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard - DubaiMM</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Auth JS-->
+    <script src="auth.js"></script>
+
+    <script>
+        // Protect Dashboard Route
+        if (localStorage.getItem('isAuthenticated') !== 'true') {
+            window.location.replace('auth.html');
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">DubaiMM</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="food.html">Food</a>
+                <a href="guide.html">Guide</a>
+                <a href="about.html">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn btn-outline nav-btn" style="border-width: 2px;">User Dashboard</a>
+                <button class="btn btn-danger nav-btn" onclick="logout(event)">Logout</button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-nav-panel">
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="food.html">Food</a>
+            <a href="guide.html">Guide</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <div id="mobileUnauthNav" style="display: none; flex-direction: column; gap: 12px;">
+                <a href="auth.html" class="btn btn-outline w-full">Log In</a>
+                <a href="auth.html?mode=signup" class="btn btn-dark w-full">Sign Up</a>
+            </div>
+            <div id="mobileAuthNav" style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="dashboard.html" class="btn btn-outline w-full">Dashboard</a>
+                <button class="btn btn-danger w-full" onclick="logout(event)">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-page-container">
+
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar animate-fade-in-up">
+            <div class="dashboard-profile-card">
+                <div class="profile-avatar-large" id="sidebarAvatar">M</div>
+                <h2 class="profile-name" id="sidebarName">User Name</h2>
+                <p class="profile-email" id="sidebarEmail">user@example.com</p>
+                <div style="margin-bottom: 24px;">
+                    <span class="pill pill-light" style="font-size: 11px;" id="accountTypeBadge">User Account</span>
+                </div>
+
+                <nav class="dashboard-nav">
+                    <a href="#" class="d-nav-item active" onclick="switchTab('rooms')">
+                        <i data-lucide="home"></i> <span id="navRoomsText">My Room Requests</span>
+                    </a>
+                    <a href="#" class="d-nav-item" onclick="switchTab('food')">
+                        <i data-lucide="package"></i> <span id="navFoodText">My Food Orders</span>
+                    </a>
+                    <a href="#" class="d-nav-item" onclick="switchTab('settings')">
+                        <i data-lucide="settings"></i> Settings
+                    </a>
+                    <a href="#" class="d-nav-item" id="switchRoleBtn" onclick="toggleUserRole()">
+                        <i data-lucide="repeat"></i> <span id="switchRoleText">Become an Owner</span>
+                    </a>
+                    <a href="#" class="d-nav-item d-nav-logout" onclick="logout(event)">
+                        <i data-lucide="log-out"></i> Log Out
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main animate-fade-in-up delay-1">
+            <header class="dashboard-main-header">
+                <h1 class="dashboard-main-title" id="mainTitle">My Room Requests</h1>
+            </header>
+
+            <div id="roomsTab">
+                <div class="empty-state-card" id="emptyStateRooms">
+                    <p>You don't have any room requests yet.</p>
+                </div>
+
+                <div class="dashboard-request-card" id="reqCardRooms" style="display: none;">
+                    <img src="room_master.png" alt="Room" class="d-req-img">
+                    <div class="d-req-info">
+                        <div class="d-req-title-row">
+                            <h3 class="d-req-title">Master Bedroom in Marina</h3>
+                            <span class="badge badge-yellow">Pending Contact</span>
+                        </div>
+                        <div class="d-req-meta">Requested on: 3/11/2026</div>
+                        <div class="d-req-status">Owner will contact you soon.</div>
+                    </div>
+                    <div class="d-req-actions">
+                        <button class="btn btn-outline" onclick="cancelRequest('room')">Cancel Request</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="foodTab" style="display: none;">
+                <div class="empty-state-card" id="emptyStateFood">
+                    <p>You don't have any food orders yet.</p>
+                </div>
+
+                <div class="dashboard-request-card" id="reqCardFood" style="display: none;">
+                    <img src="nan_gyi_thoke.png" alt="Food" class="d-req-img">
+                    <div class="d-req-info">
+                        <div class="d-req-title-row">
+                            <h3 class="d-req-title">Mohinga</h3>
+                            <span class="badge badge-yellow"
+                                style="background: #dbeafe; color: #1e40af;">Preparing</span>
+                        </div>
+                        <div class="d-req-meta">Ordered on: 3/11/2026</div>
+                        <div class="d-req-status">Owner is preparing your order.</div>
+                    </div>
+                    <div class="d-req-actions">
+                        <button class="btn btn-outline" onclick="cancelRequest('food')">Cancel Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settingsTab" style="display: none;">
+                <div class="settings-card">
+                    <h2 class="settings-card-title">Profile Information</h2>
+
+                    <div id="nameView">
+                        <div class="settings-row">
+                            <div>
+                                <div class="settings-label">Full Name</div>
+                                <div class="settings-value" id="settingsNameValue">User Name</div>
+                            </div>
+                            <button class="btn btn-outline" style="padding: 6px 16px; font-size: 13px;"
+                                onclick="toggleNameEdit()">Change</button>
+                        </div>
+                    </div>
+
+                    <div id="nameEdit"
+                        style="display: none; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+                        <div class="settings-form-group">
+                            <label class="settings-label">Full Name</label>
+                            <input type="text" class="settings-input" id="nameInput">
+                        </div>
+                        <div class="settings-actions" style="margin-top: 16px;">
+                            <button class="btn btn-dark" onclick="saveName()">Save Changes</button>
+                            <button class="btn btn-outline" onclick="toggleNameEdit()">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-label">Email Address</div>
+                            <div class="settings-value" id="settingsEmailValue">
+                                user@example.com
+                                <span class="badge"
+                                    style="background: #f1f5f9; color: #64748b; font-size: 10px;">Verified</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-label">Phone Number</div>
+                            <div class="settings-value">09425875634</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h2 class="settings-card-title">Security</h2>
+
+                    <div id="passwordView">
+                        <div class="settings-row">
+                            <div>
+                                <div class="settings-label">Password</div>
+                                <div class="settings-value"
+                                    style="font-size: 24px; line-height: 1; transform: translateY(4px);">••••••••</div>
+                            </div>
+                            <button class="btn btn-outline" style="padding: 6px 16px; font-size: 13px;"
+                                onclick="togglePasswordEdit()">Change</button>
+                        </div>
+                    </div>
+
+                    <div id="passwordEdit" style="display: none;">
+                        <p class="settings-hint">You can only change your password once every 30 days. Minimum 8
+                            characters.</p>
+
+                        <div class="settings-form-group">
+                            <label class="settings-label">Current Password</label>
+                            <input type="password" class="settings-input">
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-label">New Password</label>
+                            <input type="password" class="settings-input">
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-label">Confirm New Password</label>
+                            <input type="password" class="settings-input">
+                        </div>
+
+                        <div class="settings-actions">
+                            <button class="btn btn-dark" onclick="togglePasswordEdit()">Save Password</button>
+                            <button class="btn btn-outline" onclick="togglePasswordEdit()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer container" style="margin-top: auto;">
+        <div class="footer-logo">DubaiMM</div>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 Dubai Myanmar Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Add Modal for Owners -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-content" style="max-width: 500px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="addModalTitle">Add New Listing</h3>
+                <button class="modal-close" onclick="closeAddModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="settings-hint" style="margin-bottom: 24px;">As an owner, your new listings will be reviewed by
+                    an admin before becoming public.</p>
+
+                <!-- Shared Fields -->
+                <div class="settings-form-group">
+                    <label class="settings-label" id="addNameLabel">Listing Name</label>
+                    <input type="text" class="settings-input" placeholder="Enter title" id="addNameInput">
+                </div>
+
+                <!-- Room Specific Fields -->
+                <div id="roomFields" style="display: none;">
+                    <div class="settings-form-group">
+                        <label class="settings-label">Property Type</label>
+                        <select class="settings-input" id="addRoomType"
+                            style="padding: 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); font-family: var(--font-sans); width: 100%; background: #f9fafb;">
+                            <option>Master Bedroom</option>
+                            <option>Partition</option>
+                            <option>Bed Space</option>
+                        </select>
+                    </div>
+                    <div class="settings-form-group">
+                        <label class="settings-label">Amenities Included</label>
+                        <div
+                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; font-size: 14px; color: var(--text-dark);">
+                            <label style="display: flex; align-items: center; gap: 8px;"><input type="checkbox">
+                                DEWA</label>
+                            <label style="display: flex; align-items: center; gap: 8px;"><input type="checkbox">
+                                WiFi</label>
+                            <label style="display: flex; align-items: center; gap: 8px;"><input type="checkbox">
+                                Cleaning</label>
+                            <label style="display: flex; align-items: center; gap: 8px;"><input type="checkbox"> Gym
+                                Access</label>
+                        </div>
+                    </div>
+                    <div class="settings-form-group">
+                        <label class="settings-label">Location Details</label>
+                        <input type="text" class="settings-input" id="addLocation"
+                            placeholder="e.g. Near Metro Station, Marina">
+                    </div>
+                </div>
+
+                <!-- Food Specific Fields -->
+                <div id="foodFields" style="display: none;">
+                    <div class="settings-form-group">
+                        <label class="settings-label">Food Category</label>
+                        <select class="settings-input" id="addFoodCategory"
+                            style="padding: 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); font-family: var(--font-sans); width: 100%; background: #f9fafb;">
+                            <option>Main Course</option>
+                            <option>Snack</option>
+                            <option>Dessert</option>
+                            <option>Drink</option>
+                        </select>
+                    </div>
+                    <div class="settings-form-group">
+                        <label class="settings-label">Preparation Time</label>
+                        <input type="text" class="settings-input" id="addPrepTime" placeholder="e.g. 1 hour, Next Day">
+                    </div>
+                    <div class="settings-form-group">
+                        <label class="settings-label">Delivery Options</label>
+                        <div
+                            style="display: flex; gap: 16px; margin-top: 8px; font-size: 14px; color: var(--text-dark);">
+                            <label style="display: flex; align-items: center; gap: 8px;"><input type="checkbox">
+                                Pickup</label>
+                            <label style="display: flex; align-items: center; gap: 8px;"><input type="checkbox"> Home
+                                Delivery</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shared Description and Price -->
+                <div class="settings-form-group">
+                    <label class="settings-label">Description</label>
+                    <textarea class="settings-input" id="addDesc" rows="3" placeholder="Enter full details..."
+                        style="padding: 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); font-family: var(--font-sans); resize: none;"></textarea>
+                </div>
+                <div class="settings-form-group">
+                    <label class="settings-label">Price (AED)</label>
+                    <input type="number" class="settings-input" id="addPrice" placeholder="e.g. 2500">
+                </div>
+                <div class="settings-form-group" style="margin-bottom: 0;">
+                    <label class="settings-label">Upload Image</label>
+                    <div
+                        style="border: 1px dashed var(--border-color); padding: 24px; text-align: center; border-radius: var(--border-radius-md); background: #fdfdfd; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <i data-lucide="cloud-upload"
+                            style="color: var(--text-muted); width: 24px; height: 24px; margin-bottom: 8px;"></i>
+                        <span style="font-size: 13px; color: var(--text-muted);">Click to upload a high quality
+                            photo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer"
+                style="padding: 24px; border-top: 1px solid #e2e8f0; display: flex; gap: 12px; justify-content: flex-end;">
+                <button class="btn btn-outline" onclick="closeAddModal()">Cancel</button>
+                <button class="btn btn-dark" onclick="submitAddModal()">Submit Listing</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load User Profile Data
+            const userName = localStorage.getItem('userName') || 'Mg Kaung';
+            const userEmail = localStorage.getItem('userEmail') || 'user@example.com';
+
+            // Update Sidebar
+            document.getElementById('sidebarName').innerText = userName;
+            document.getElementById('sidebarEmail').innerText = userEmail;
+            document.getElementById('sidebarAvatar').innerText = userName.charAt(0).toUpperCase();
+
+            // Update Settings Tab
+            document.getElementById('settingsNameValue').innerText = userName;
+            document.getElementById('nameInput').value = userName;
+            document.getElementById('settingsEmailValue').innerHTML = `${userEmail} <span class="badge" style="background: #f1f5f9; color: #64748b; font-size: 10px;">Verified</span>`;
+
+            // Role Management
+            const userRole = localStorage.getItem('userRole') || 'user';
+            const isOwner = userRole === 'owner';
+
+            if (isOwner) {
+                document.getElementById('accountTypeBadge').innerText = 'Owner Account';
+                document.getElementById('navRoomsText').innerText = 'My Rooms';
+                document.getElementById('navFoodText').innerText = 'My Foods';
+                document.getElementById('mainTitle').innerText = 'My Rooms';
+                document.getElementById('switchRoleBtn').innerHTML = '<i data-lucide="user"></i> <span id="switchRoleText">Switch to User View</span>';
+                lucide.createIcons();
+
+                // Switch empty state texts and add buttons
+                document.getElementById('emptyStateRooms').innerHTML = '<p>You haven\'t added any rooms yet.</p><button class="btn btn-dark" style="margin-top: 16px;" onclick="openAddModal(\'room\')">Add New Room</button>';
+                document.getElementById('emptyStateFood').innerHTML = '<p>You haven\'t added any food items yet.</p><button class="btn btn-dark" style="margin-top: 16px;" onclick="openAddModal(\'food\')">Add New Food</button>';
+
+                // Hide user request cards for owners
+                document.getElementById('reqCardRooms').style.display = 'none';
+                document.getElementById('reqCardFood').style.display = 'none';
+
+                renderOwnerLists();
+            } else {
+                document.getElementById('switchRoleBtn').innerHTML = '<i data-lucide="building"></i> <span id="switchRoleText">Become an Owner</span>';
+                lucide.createIcons();
+
+                const isRequested = localStorage.getItem('roomRequested') === 'true';
+                if (isRequested) {
+                    document.getElementById('emptyStateRooms').style.display = 'none';
+                    document.getElementById('reqCardRooms').style.display = 'flex';
+                }
+
+                const isFoodOrdered = localStorage.getItem('foodOrdered') === 'true';
+                if (isFoodOrdered) {
+                    document.getElementById('emptyStateFood').style.display = 'none';
+                    document.getElementById('reqCardFood').style.display = 'flex';
+                }
+            }
+        });
+
+        function toggleUserRole() {
+            const currentRole = localStorage.getItem('userRole') || 'user';
+            const newRole = currentRole === 'user' ? 'owner' : 'user';
+            localStorage.setItem('userRole', newRole);
+            window.location.reload();
+        }
+
+        function switchTab(tab) {
+            const isOwner = localStorage.getItem('userRole') === 'owner';
+            document.querySelectorAll('.d-nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('roomsTab').style.display = 'none';
+            document.getElementById('foodTab').style.display = 'none';
+            document.getElementById('settingsTab').style.display = 'none';
+
+            if (tab === 'rooms') {
+                document.getElementById('roomsTab').style.display = 'block';
+                document.getElementById('mainTitle').innerText = isOwner ? 'My Rooms' : 'My Room Requests';
+                document.querySelector('.d-nav-item:nth-child(1)').classList.add('active');
+            } else if (tab === 'food') {
+                document.getElementById('foodTab').style.display = 'block';
+                document.getElementById('mainTitle').innerText = isOwner ? 'My Foods' : 'My Food Orders';
+                document.querySelector('.d-nav-item:nth-child(2)').classList.add('active');
+            } else if (tab === 'settings') {
+                document.getElementById('settingsTab').style.display = 'block';
+                document.getElementById('mainTitle').innerText = 'Account Settings';
+                document.querySelector('.d-nav-item:nth-child(3)').classList.add('active');
+            }
+        }
+
+        function toggleNameEdit() {
+            const viewView = document.getElementById('nameView');
+            const editView = document.getElementById('nameEdit');
+
+            if (viewView.style.display === 'none') {
+                viewView.style.display = 'block';
+                editView.style.display = 'none';
+            } else {
+                viewView.style.display = 'none';
+                editView.style.display = 'block';
+                document.getElementById('nameInput').focus();
+            }
+        }
+
+        function saveName() {
+            const newName = document.getElementById('nameInput').value.trim();
+            if (newName) {
+                // Save to localStorage
+                localStorage.setItem('userName', newName);
+
+                // Update UI everywhere
+                document.getElementById('settingsNameValue').innerText = newName;
+                document.getElementById('sidebarName').innerText = newName;
+
+                // Update avatar initial
+                const initial = newName.charAt(0).toUpperCase();
+                document.getElementById('sidebarAvatar').innerText = initial;
+            }
+            toggleNameEdit();
+        }
+
+        function togglePasswordEdit() {
+            const viewView = document.getElementById('passwordView');
+            const editView = document.getElementById('passwordEdit');
+
+            if (viewView.style.display === 'none') {
+                viewView.style.display = 'block';
+                editView.style.display = 'none';
+            } else {
+                viewView.style.display = 'none';
+                editView.style.display = 'block';
+            }
+        }
+
+        async function cancelRequest(type) {
+            if (typeof supabaseClient === 'undefined') {
+                if (type === 'room') {
+                    localStorage.setItem('roomRequested', 'false');
+                    document.getElementById('emptyStateRooms').style.display = 'block';
+                    document.getElementById('reqCardRooms').style.display = 'none';
+                } else if (type === 'food') {
+                    localStorage.setItem('foodOrdered', 'false');
+                    document.getElementById('emptyStateFood').style.display = 'block';
+                    document.getElementById('reqCardFood').style.display = 'none';
+                }
+                return;
+            }
+
+            // Delete request from supabase
+            const userId = localStorage.getItem('userId');
+            if (!userId) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from('requests')
+                    .delete()
+                    .eq('user_id', userId)
+                    .eq('item_type', type);
+
+                if (error) throw error;
+
+                if (type === 'room') {
+                    localStorage.setItem('roomRequested', 'false');
+                    document.getElementById('emptyStateRooms').style.display = 'block';
+                    document.getElementById('reqCardRooms').style.display = 'none';
+                } else if (type === 'food') {
+                    localStorage.setItem('foodOrdered', 'false');
+                    document.getElementById('emptyStateFood').style.display = 'block';
+                    document.getElementById('reqCardFood').style.display = 'none';
+                }
+            } catch (err) {
+                console.error("Error cancelling", err);
+                alert("Failed to cancel request.");
+            }
+        }
+
+        // Add Modal Functions for Owners
+        function openAddModal(type) {
+            const modal = document.getElementById('addModal');
+            document.getElementById('addModalTitle').innerText = type === 'room' ? 'Add New Room' : 'Add New Food';
+            document.getElementById('addNameLabel').innerText = type === 'room' ? 'Room Title' : 'Food Name';
+            document.getElementById('addNameInput').placeholder = type === 'room' ? 'e.g. Master Bedroom in Marina' : 'e.g. Chicken Biryani';
+
+            // Toggle form sections
+            document.getElementById('roomFields').style.display = type === 'room' ? 'block' : 'none';
+            document.getElementById('foodFields').style.display = type === 'food' ? 'block' : 'none';
+
+            modal.classList.add('active');
+            lucide.createIcons();
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.remove('active');
+        }
+
+        async function submitAddModal() {
+            const isRoom = document.getElementById('addModalTitle').innerText.includes('Room');
+            const title = document.getElementById('addNameInput').value || (isRoom ? 'New Room' : 'New Food');
+            const desc = document.getElementById('addDesc').value || 'No description provided.';
+            const price = parseFloat(document.getElementById('addPrice').value) || 0;
+            const date = new Date().toLocaleDateString();
+
+            const userId = localStorage.getItem('userId');
+
+            // Fallback for local demo
+            if (typeof supabaseClient === 'undefined' || !userId) {
+                if (isRoom) {
+                    const type = document.getElementById('addRoomType').value;
+                    const location = document.getElementById('addLocation').value || 'Dubai';
+                    const roomObj = { id: Date.now(), title, type, location, desc, price, date, status: 'Active' };
+                    let myRooms = JSON.parse(localStorage.getItem('myRooms') || '[]');
+                    myRooms.push(roomObj);
+                    localStorage.setItem('myRooms', JSON.stringify(myRooms));
+                } else {
+                    const category = document.getElementById('addFoodCategory').value;
+                    const prepTime = document.getElementById('addPrepTime').value || '1 hour';
+                    const foodObj = { id: Date.now(), title, category, prepTime, desc, price, date, status: 'Active' };
+                    let myFoods = JSON.parse(localStorage.getItem('myFoods') || '[]');
+                    myFoods.push(foodObj);
+                    localStorage.setItem('myFoods', JSON.stringify(myFoods));
+                }
+                closeAddModal();
+                alert(`Success! Your ${isRoom ? 'room' : 'food item'} has been published locally.`);
+                renderOwnerLists();
+                document.getElementById('addNameInput').value = '';
+                document.getElementById('addDesc').value = '';
+                document.getElementById('addPrice').value = '';
+                return;
+            }
+
+            // Real Supabase Insert
+            try {
+                if (isRoom) {
+                    const type = document.getElementById('addRoomType').value;
+                    const location = document.getElementById('addLocation').value || 'Dubai';
+                    const { error } = await supabaseClient.from('rooms').insert([
+                        { owner_id: userId, title, type, location, description: desc, price, status: 'Active' }
+                    ]);
+                    if (error) throw error;
+                } else {
+                    const category = document.getElementById('addFoodCategory').value;
+                    const prepTime = document.getElementById('addPrepTime').value || '1 hour';
+                    const { error } = await supabaseClient.from('foods').insert([
+                        { owner_id: userId, title, category, prep_time: prepTime, description: desc, price, status: 'Active' }
+                    ]);
+                    if (error) throw error;
+                }
+
+                closeAddModal();
+                alert(`Success! Your ${isRoom ? 'room' : 'food item'} has been published.`);
+                renderOwnerLists();
+
+                document.getElementById('addNameInput').value = '';
+                document.getElementById('addDesc').value = '';
+                document.getElementById('addPrice').value = '';
+            } catch (err) {
+                console.error("Error inserting data", err);
+                alert("Failed to submit. " + err.message);
+            }
+        }
+
+        async function renderOwnerLists() {
+            if (localStorage.getItem('userRole') !== 'owner') return;
+
+            const roomsTab = document.getElementById('roomsTab');
+            const foodTab = document.getElementById('foodTab');
+
+            document.querySelectorAll('.owner-room-item, #ownerAddRoomBtn').forEach(el => el.remove());
+            document.querySelectorAll('.owner-food-item, #ownerAddFoodBtn').forEach(el => el.remove());
+
+            roomsTab.insertAdjacentHTML('afterbegin', '<button id="ownerAddRoomBtn" class="btn btn-dark" style="margin-bottom: 24px;" onclick="openAddModal(\'room\')">Add New Room</button>');
+            foodTab.insertAdjacentHTML('afterbegin', '<button id="ownerAddFoodBtn" class="btn btn-dark" style="margin-bottom: 24px;" onclick="openAddModal(\'food\')">Add New Food</button>');
+
+            const userId = localStorage.getItem('userId');
+
+            // Fallback local render
+            if (typeof supabaseClient === 'undefined' || !userId) {
+                const myRooms = JSON.parse(localStorage.getItem('myRooms') || '[]');
+                const myFoods = JSON.parse(localStorage.getItem('myFoods') || '[]');
+
+                if (myRooms.length > 0) {
+                    document.getElementById('emptyStateRooms').style.display = 'none';
+                    myRooms.slice().reverse().forEach(room => {
+                        const card = document.createElement('div');
+                        card.className = 'dashboard-request-card owner-room-item animate-fade-in-up';
+                        card.innerHTML = `
+                            <img src="room_master.png" alt="Room" class="d-req-img">
+                            <div class="d-req-info">
+                                <div class="d-req-title-row">
+                                    <h3 class="d-req-title">${room.title}</h3>
+                                    <span class="badge badge-green">${room.status}</span>
+                                </div>
+                                <div class="d-req-meta">Added: Local | ${room.price} AED</div>
+                                <div class="d-req-status">${room.location} - ${room.type}</div>
+                            </div>
+                        `;
+                        document.getElementById('ownerAddRoomBtn').after(card);
+                    });
+                } else {
+                    document.getElementById('emptyStateRooms').style.display = 'block';
+                }
+
+                if (myFoods.length > 0) {
+                    document.getElementById('emptyStateFood').style.display = 'none';
+                    myFoods.slice().reverse().forEach(food => {
+                        const card = document.createElement('div');
+                        card.className = 'dashboard-request-card owner-food-item animate-fade-in-up';
+                        card.innerHTML = `
+                            <img src="nan_gyi_thoke.png" alt="Food" class="d-req-img">
+                            <div class="d-req-info">
+                                <div class="d-req-title-row">
+                                    <h3 class="d-req-title">${food.title}</h3>
+                                    <span class="badge badge-green">${food.status}</span>
+                                </div>
+                                <div class="d-req-meta">Added: Local | ${food.price} AED</div>
+                                <div class="d-req-status">${food.category} - ${food.prepTime}</div>
+                            </div>
+                        `;
+                        document.getElementById('ownerAddFoodBtn').after(card);
+                    });
+                } else {
+                    document.getElementById('emptyStateFood').style.display = 'block';
+                }
+                return;
+            }
+
+            // Real Supabase Render
+            try {
+                const { data: rooms, error: err1 } = await supabaseClient.from('rooms').select('*').eq('owner_id', userId).order('created_at', { ascending: false });
+                const { data: foods, error: err2 } = await supabaseClient.from('foods').select('*').eq('owner_id', userId).order('created_at', { ascending: false });
+
+                if (err1) throw err1;
+                if (err2) throw err2;
+
+                if (rooms && rooms.length > 0) {
+                    document.getElementById('emptyStateRooms').style.display = 'none';
+                    rooms.forEach(room => {
+                        const date = new Date(room.created_at).toLocaleDateString();
+                        const card = document.createElement('div');
+                        card.className = 'dashboard-request-card owner-room-item animate-fade-in-up';
+                        card.innerHTML = `
+                            <img src="${room.image_url || 'room_master.png'}" alt="Room" class="d-req-img">
+                            < div class="d-req-info" >
+                                <div class="d-req-title-row">
+                                    <h3 class="d-req-title">${room.title}</h3>
+                                    <span class="badge badge-green">${room.status || 'Active'}</span>
+                                </div>
+                                <div class="d-req-meta">Added on: ${date} | ${room.price} AED</div>
+                                <div class="d-req-status">${room.location} - ${room.type}</div>
+                            </div >
+                            `;
+                        document.getElementById('ownerAddRoomBtn').after(card);
+                    });
+                } else {
+                    document.getElementById('emptyStateRooms').style.display = 'block';
+                }
+
+                if (foods && foods.length > 0) {
+                    document.getElementById('emptyStateFood').style.display = 'none';
+                    foods.forEach(food => {
+                        const date = new Date(food.created_at).toLocaleDateString();
+                        const card = document.createElement('div');
+                        card.className = 'dashboard-request-card owner-food-item animate-fade-in-up';
+                        card.innerHTML = `
+                            < img src = "${food.image_url || 'nan_gyi_thoke.png'}" alt = "Food" class="d-req-img" >
+                                <div class="d-req-info">
+                                    <div class="d-req-title-row">
+                                        <h3 class="d-req-title">${food.title}</h3>
+                                        <span class="badge badge-green">${food.status || 'Active'}</span>
+                                    </div>
+                                    <div class="d-req-meta">Added on: ${date} | ${food.price} AED</div>
+                                    <div class="d-req-status">${food.category} - ${food.prep_time}</div>
+                                </div>
+                        `;
+                        document.getElementById('ownerAddFoodBtn').after(card);
+                    });
+                } else {
+                    document.getElementById('emptyStateFood').style.display = 'block';
+                }
+            } catch (err) {
+                console.error("Error rendering DB lists", err);
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rooms - DubaiMM</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="auth.js"></script>
+
+    <style>
+        @media (max-width: 768px) {
+
+            .search-input-wrapper,
+            .search-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">DubaiMM</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html" class="active">Rooms</a>
+                <a href="food.html">Food</a>
+                <a href="guide.html">Guide</a>
+                <a href="about.html">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <div id="unauthNav" style="display: flex; gap: 12px;">
+                    <a href="auth.html" class="btn btn-outline nav-btn">Log In</a>
+                    <a href="auth.html?mode=signup" class="btn btn-dark nav-btn">Sign Up</a>
+                </div>
+                <div id="authNav" style="display: none; gap: 12px;">
+                    <a href="dashboard.html" class="btn btn-outline nav-btn" style="border-width: 2px;">User
+                        Dashboard</a>
+                    <button class="btn btn-danger nav-btn" onclick="logout(event)">Logout</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-nav-panel">
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html" class="active">Rooms</a>
+            <a href="food.html">Food</a>
+            <a href="guide.html">Guide</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <div id="mobileUnauthNav" style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="auth.html" class="btn btn-outline w-full">Log In</a>
+                <a href="auth.html?mode=signup" class="btn btn-dark w-full">Sign Up</a>
+            </div>
+            <div id="mobileAuthNav" style="display: none; flex-direction: column; gap: 12px;">
+                <a href="dashboard.html" class="btn btn-outline w-full">Dashboard</a>
+                <button class="btn btn-danger w-full" onclick="logout(event)">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header-premium animate-fade-in-up">
+        <h1 class="page-title">Find a Room</h1>
+        <p class="page-subtitle">Browse all available rooms, bedspaces, and partitions in Dubai.</p>
+    </header>
+
+    <!-- Floating Filter Bar -->
+    <div class="filter-bar-floating animate-fade-in-up delay-1">
+        <div class="search-input-wrapper">
+            <i data-lucide="search"></i>
+            <input type="text" class="search-input" placeholder="Search rooms...">
+        </div>
+
+        <button class="dropdown-btn">
+            <i data-lucide="map-pin"></i> Anywhere in Dubai <i data-lucide="chevron-down" style="margin-left:auto"></i>
+        </button>
+
+        <button class="btn btn-dark" style="padding: 12px 24px;">Filter</button>
+    </div>
+
+    <!-- Rooms Grid -->
+    <section class="container rooms-grid-container">
+        <div class="grid-staggered" id="roomsGrid" style="max-width: 900px; margin: 0 auto;">
+            <!-- Room Card 1 -->
+            <div class="card card-room animate-fade-in-up delay-2">
+                <div class="card-image-wrap">
+                    <img src="room_master.png"
+                        alt="Master Bedroom" class="card-image">
+                    <span class="badge badge-green card-badge">Available</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="pill pill-light">Master Room</span>
+                        <span class="price">3500 AED</span>
+                    </div>
+                    <h3 class="card-title">Master Bedroom in Marina</h3>
+                    <p class="card-location"><i data-lucide="map-pin" class="icon-sm"></i> Dubai Marina</p>
+                    <div class="card-actions">
+                        <a href="room-details.html" class="btn btn-outline flex-1">Details</a>
+                        <button class="btn btn-dark flex-1">Request</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room Card 2 -->
+            <div class="card card-room animate-fade-in-up delay-3">
+                <div class="card-image-wrap">
+                    <img src="room_partition.png"
+                        alt="Partition Room" class="card-image">
+                    <span class="badge badge-green card-badge">Available</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="pill pill-light">Partition</span>
+                        <span class="price">800 AED</span>
+                    </div>
+                    <h3 class="card-title">Partition near Metro</h3>
+                    <p class="card-location"><i data-lucide="map-pin" class="icon-sm"></i> Al Rigga</p>
+                    <div class="card-actions">
+                        <a href="room-details.html" class="btn btn-outline flex-1">Details</a>
+                        <button class="btn btn-dark flex-1">Request</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer container" style="margin-top: 40px;">
+        <div class="footer-logo">DubaiMM</div>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 Dubai Myanmar Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+
+    <!-- Room Request Modal -->
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirm Room Request</h2>
+                <button class="modal-close" onclick="closeModal()"><i data-lucide="x"></i></button>
+            </div>
+
+            <div class="modal-room-preview">
+                <img src="room_master.png" alt="Room"
+                    class="m-preview-img">
+                <div class="m-preview-info">
+                    <div class="m-preview-title">Master Bedroom in Marina</div>
+                    <div class="m-preview-price">3500 AED</div>
+                </div>
+            </div>
+
+            <div class="modal-rent-row">
+                <span class="modal-rent-label">Monthly Rent:</span>
+                <span class="modal-rent-value">3500 AED</span>
+            </div>
+
+            <div class="modal-details-section">
+                <div class="modal-details-title">Your details to be shared with the owner:</div>
+                <div class="modal-details-card">
+                    <div class="modal-detail-item">
+                        <i data-lucide="user"></i> Mg Kaung
+                    </div>
+                    <div class="modal-detail-item">
+                        <i data-lucide="phone"></i> 09425875634
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-dark" onclick="openSuccessModal()">Send Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content modal-success-content">
+            <div class="success-icon-wrap">
+                <i data-lucide="check-circle"></i>
+            </div>
+            <h2 class="modal-success-title">Request Sent!</h2>
+            <p class="modal-success-desc">Your request has been sent to the owner.<br>They will contact you soon.</p>
+            <button class="btn btn-dark w-full" onclick="closeSuccessModal()">Great, Thanks!</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script>
+        let currentRequestBtn = null;
+        let selectedRoomId = null;
+
+        function openModal(btnElement, roomId = null) {
+            currentRequestBtn = btnElement;
+            selectedRoomId = roomId;
+            document.getElementById('requestModal').classList.add('active');
+            lucide.createIcons();
+        }
+        function closeModal() {
+            document.getElementById('requestModal').classList.remove('active');
+            selectedRoomId = null;
+        }
+
+        async function openSuccessModal() {
+            closeModal();
+
+            const userId = localStorage.getItem('userId');
+            if (typeof supabaseClient !== 'undefined' && userId && selectedRoomId) {
+                // Determine owner_id (for a real app, we'd fetch the room to get owner_id or pass it along)
+                // For this demo, we'll try to find it from the DOM or just fetch the room
+                try {
+                    const { data: roomData } = await supabaseClient.from('rooms').select('owner_id').eq('id', selectedRoomId).single();
+                    if (roomData) {
+                        await supabaseClient.from('requests').insert([
+                            { user_id: userId, owner_id: roomData.owner_id, item_id: selectedRoomId, item_type: 'room' }
+                        ]);
+                    }
+                } catch (err) {
+                    console.error("Failed to insert request", err);
+                }
+            }
+
+            document.getElementById('successModal').classList.add('active');
+            lucide.createIcons();
+
+            if (currentRequestBtn) {
+                currentRequestBtn.innerText = "Requested";
+                currentRequestBtn.classList.remove('btn-dark');
+                currentRequestBtn.classList.add('btn-requested');
+                currentRequestBtn.onclick = (e) => e.preventDefault();
+            }
+            localStorage.setItem('roomRequested', 'true');
+        }
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        document.getElementById('requestModal')?.addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        document.getElementById('successModal')?.addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeSuccessModal();
+            }
+        });
+
+        // Attach to all request buttons
+        function updateRoomButtons() {
+            const requestBtns = document.querySelectorAll('.card-actions .btn-dark, .request-action-area .btn-dark, .card-actions .btn-requested, .request-action-area .btn-requested');
+            const isRequested = localStorage.getItem('roomRequested') === 'true';
+            const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+
+            requestBtns.forEach((btn, index) => {
+                // In a real app we'd check DB if *this specific room* is requested by *this user*
+                if (btn.classList.contains('btn-requested')) return;
+
+                btn.classList.remove('btn-requested');
+                btn.classList.add('btn-dark');
+                btn.onclick = (e) => {
+                    e.preventDefault();
+                    if (!isAuthenticated) {
+                        window.location.href = 'auth.html';
+                    } else {
+                        const roomId = btn.getAttribute('data-id');
+                        openModal(btn, roomId);
+                    }
+                };
+            });
+        }
+
+        async function loadRooms() {
+            const grid = document.getElementById('roomsGrid');
+            if (!grid) return;
+
+            // Fallback for local demo if no supabase
+            if (typeof supabaseClient === 'undefined') {
+                const myRooms = JSON.parse(localStorage.getItem('myRooms') || '[]');
+                myRooms.slice().reverse().forEach((room, index) => {
+                    const card = document.createElement('div');
+                    card.className = `card card-room animate-fade-in-up delay-${(index % 4) + 1}`;
+                    card.innerHTML = `
+                        <div class="card-image-wrap">
+                            <img src="room_master.png" alt="Room" class="card-image">
+                            <span class="badge badge-green card-badge">${room.status || 'Available'}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span class="pill pill-light">${room.type || 'Room'}</span>
+                                <span class="price">${room.price} AED</span>
+                            </div>
+                            <h3 class="card-title">${room.title}</h3>
+                            <p class="card-location"><i data-lucide="map-pin" class="icon-sm"></i> ${room.location}</p>
+                            <div class="card-actions">
+                                <a href="room-details.html" class="btn btn-outline flex-1">Details</a>
+                                <button class="btn btn-dark flex-1 request-btn-sync" data-id="${room.id}">Request</button>
+                            </div>
+                        </div>
+                    `;
+                    grid.insertBefore(card, grid.firstChild);
+                });
+                lucide.createIcons();
+                updateRoomButtons();
+                return;
+            }
+
+            // Real DB Fetch
+            try {
+                const { data: rooms, error } = await supabaseClient
+                    .from('rooms')
+                    .select('*')
+                    .eq('status', 'Active')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                if (rooms && rooms.length > 0) {
+                    rooms.forEach((room, index) => {
+                        const card = document.createElement('div');
+                        card.className = `card card-room animate-fade-in-up delay-${(index % 4) + 1}`;
+                        card.innerHTML = `
+                            <div class="card-image-wrap">
+                                <img src="${room.image_url || 'room_master.png" alt="Room" class="card-image">
+                                <span class="badge badge-green card-badge">Available</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-meta">
+                                    <span class="pill pill-light">${room.type || 'Room'}</span>
+                                    <span class="price">${room.price} AED</span>
+                                </div>
+                                <h3 class="card-title">${room.title}</h3>
+                                <p class="card-location"><i data-lucide="map-pin" class="icon-sm"></i> ${room.location}</p>
+                                <div class="card-actions">
+                                    <a href="room-details.html" class="btn btn-outline flex-1">Details</a>
+                                    <button class="btn btn-dark flex-1 request-btn-sync" data-id="${room.id}">Request</button>
+                                </div>
+                            </div>
+                        `;
+                        grid.insertBefore(card, grid.firstChild);
+                    });
+                }
+            } catch (err) {
+                console.error("Error fetching rooms", err);
+            } finally {
+                lucide.createIcons();
+                updateRoomButtons();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadRooms();
+        });
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'roomRequested') {
+                updateRoomButtons();
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+

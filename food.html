@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food - DubaiMM</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="auth.js"></script>
+
+    <style>
+        /* Specific styles for Food page */
+        .page-header {
+            padding: 60px 24px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .food-grid-container {
+            padding-bottom: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">DubaiMM</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="food.html" class="active">Food</a>
+                <a href="guide.html">Guide</a>
+                <a href="about.html">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <div id="unauthNav" style="display: flex; gap: 12px;">
+                    <a href="auth.html" class="btn btn-outline nav-btn">Log In</a>
+                    <a href="auth.html?mode=signup" class="btn btn-dark nav-btn">Sign Up</a>
+                </div>
+                <div id="authNav" style="display: none; gap: 12px;">
+                    <a href="dashboard.html" class="btn btn-outline nav-btn" style="border-width: 2px;">User
+                        Dashboard</a>
+                    <button class="btn btn-danger nav-btn" onclick="logout(event)">Logout</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-nav-panel">
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="food.html" class="active">Food</a>
+            <a href="guide.html">Guide</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <div id="mobileUnauthNav" style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="auth.html" class="btn btn-outline w-full">Log In</a>
+                <a href="auth.html?mode=signup" class="btn btn-dark w-full">Sign Up</a>
+            </div>
+            <div id="mobileAuthNav" style="display: none; flex-direction: column; gap: 12px;">
+                <a href="dashboard.html" class="btn btn-outline w-full">Dashboard</a>
+                <button class="btn btn-danger w-full" onclick="logout(event)">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header-premium animate-fade-in-up">
+        <h1 class="page-title">Myanmar Food</h1>
+        <p class="page-subtitle">Order authentic meals from local cooks. Cash on delivery only.</p>
+    </header>
+
+    <!-- Food Grid -->
+    <section class="container food-grid-container" style="padding-top: 40px;">
+        <div class="grid-staggered" id="foodGrid" style="max-width: 900px; margin: 0 auto;">
+            <!-- Food Card 1 -->
+            <div class="card card-food animate-fade-in-up delay-1">
+                <div class="card-image-wrap">
+                    <img src="food_street.png" alt="Street Food"
+                        class="card-image">
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="pill pill-light">2 Items</span>
+                    </div>
+                    <h3 class="card-title mt-2">Owner One's Kitchen</h3>
+                    <div class="card-actions mt-4">
+                        <a href="food-details.html" class="btn btn-outline w-full text-center inline-block"
+                            style="display: block; text-align: center;">View Menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer container" style="margin-top: 40px;">
+        <div class="footer-logo">DubaiMM</div>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 Dubai Myanmar Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        async function loadFoods() {
+            const grid = document.getElementById('foodGrid');
+            if (!grid) return;
+
+            // Fallback for local testing
+            if (typeof supabaseClient === 'undefined') {
+                const myFoods = JSON.parse(localStorage.getItem('myFoods') || '[]');
+                myFoods.slice().reverse().forEach((food, index) => {
+                    const card = document.createElement('div');
+                    card.className = `card card-food animate-fade-in-up delay-${(index % 4) + 1}`;
+                    card.innerHTML = `
+                        <div class="card-image-wrap">
+                            <img src="nan_gyi_thoke.png" alt="Food"
+                                class="card-image">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span class="pill pill-light">${food.category}</span>
+                                <span class="price" style="font-weight:600; font-size: 14px; margin-left: auto; color: var(--primary);">${food.price} AED</span>
+                            </div>
+                            <h3 class="card-title mt-2">${food.title}</h3>
+                            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Prep Time: ${food.prepTime}</p>
+                            <div class="card-actions mt-4">
+                                <a href="food-details.html" class="btn btn-outline w-full text-center inline-block"
+                                    style="display: block; text-align: center;">View Menu</a>
+                            </div>
+                        </div>
+                    `;
+                    grid.insertBefore(card, grid.firstChild);
+                });
+
+                // Stagger animations
+                const currentCards = grid.querySelectorAll('.card-food');
+                currentCards.forEach((c, idx) => {
+                    if (idx % 2 !== 0 && window.innerWidth >= 768) {
+                        c.style.transform = 'translateY(40px)';
+                        c.addEventListener('mouseenter', () => c.style.transform = 'translateY(34px)');
+                        c.addEventListener('mouseleave', () => c.style.transform = 'translateY(40px)');
+                    }
+                });
+                lucide.createIcons();
+                return;
+            }
+
+            // Real DB Fetch
+            try {
+                const { data: foods, error } = await supabaseClient
+                    .from('foods')
+                    .select('*')
+                    .eq('status', 'Active')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                if (foods && foods.length > 0) {
+                    foods.forEach((food, index) => {
+                        const card = document.createElement('div');
+                        card.className = `card card-food animate-fade-in-up delay-${(index % 4) + 1}`;
+                        card.innerHTML = `
+                            <div class="card-image-wrap">
+                                <img src="${food.image_url || 'nan_gyi_thoke.png" alt="Food"
+                                    class="card-image">
+                            </div>
+                            <div class="card-body">
+                                <div class="card-meta">
+                                    <span class="pill pill-light">${food.category || 'Food'}</span>
+                                    <span class="price" style="font-weight:600; font-size: 14px; margin-left: auto; color: var(--primary);">${food.price} AED</span>
+                                </div>
+                                <h3 class="card-title mt-2">${food.title}</h3>
+                                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Prep Time: ${food.prep_time || 'Variable'}</p>
+                                <div class="card-actions mt-4">
+                                    <a href="food-details.html" class="btn btn-outline w-full text-center inline-block"
+                                        style="display: block; text-align: center;">View Menu</a>
+                                </div>
+                            </div>
+                        `;
+                        grid.insertBefore(card, grid.firstChild);
+                    });
+
+                    // Update staggered translation dynamically
+                    const currentCards = grid.querySelectorAll('.card-food');
+                    currentCards.forEach((c, idx) => {
+                        if (idx % 2 !== 0 && window.innerWidth >= 768) {
+                            c.style.transform = 'translateY(40px)';
+                            c.addEventListener('mouseenter', () => c.style.transform = 'translateY(34px)');
+                            c.addEventListener('mouseleave', () => c.style.transform = 'translateY(40px)');
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error("Error fetching food items", err);
+            } finally {
+                lucide.createIcons();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFoods();
+        });
+    </script>
+</body>
+
+</html>
+
+

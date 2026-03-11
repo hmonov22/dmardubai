@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Details - DubaiMM</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="auth.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">DubaiMM</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="food.html" class="active">Food</a>
+                <a href="guide.html">Guide</a>
+                <a href="about.html">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <div id="unauthNav" style="display: flex; gap: 12px;">
+                    <a href="auth.html" class="btn btn-outline nav-btn">Log In</a>
+                    <a href="auth.html?mode=signup" class="btn btn-dark nav-btn">Sign Up</a>
+                </div>
+                <div id="authNav" style="display: none; gap: 12px;">
+                    <a href="dashboard.html" class="btn btn-outline nav-btn" style="border-width: 2px;">User
+                        Dashboard</a>
+                    <button class="btn btn-danger nav-btn" onclick="logout(event)">Logout</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-nav-panel">
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="food.html" class="active">Food</a>
+            <a href="guide.html">Guide</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <div id="mobileUnauthNav" style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="auth.html" class="btn btn-outline w-full">Log In</a>
+                <a href="auth.html?mode=signup" class="btn btn-dark w-full">Sign Up</a>
+            </div>
+            <div id="mobileAuthNav" style="display: none; flex-direction: column; gap: 12px;">
+                <a href="dashboard.html" class="btn btn-outline w-full">Dashboard</a>
+                <button class="btn btn-danger w-full" onclick="logout(event)">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Food Details Section -->
+    <main class="details-page-creative" style="max-width: 1000px; margin: 0 auto; padding: 0 24px 100px;">
+
+        <a href="food.html" class="back-link animate-fade-in-up" style="margin-top: 40px; display: inline-block;">
+            <i data-lucide="arrow-left"></i> Back
+        </a>
+
+        <!-- Vendor Banner Premium -->
+        <div class="vendor-banner-premium animate-fade-in-up delay-1">
+            <img src="food_street.png" alt="Owner One's Kitchen"
+                class="vendor-avatar-large">
+
+            <div class="vendor-info-premium">
+                <h1>Owner One's Kitchen</h1>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 12px;">2 items available</p>
+                <div class="vendor-meta-list" style="display: flex; gap: 16px; font-size: 14px; opacity: 0.9;">
+                    <div class="vendor-meta-item" style="display: flex; align-items: center; gap: 6px;">
+                        <i data-lucide="clock" style="width: 16px; height: 16px;"></i> 09:00 - 22:00
+                    </div>
+                    <div class="vendor-meta-item" style="display: flex; align-items: center; gap: 6px;">
+                        <i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> Dubai Marina
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Title -->
+        <h2 class="menu-section-title animate-fade-in-up delay-2" style="margin-top: 60px;">Menu</h2>
+
+        <!-- Items Grid Staggered -->
+        <div class="grid-staggered" id="menuGrid">
+            <!-- Item 1: Mohinga -->
+            <div class="card card-food animate-fade-in-up delay-3">
+                <div class="card-image-wrap">
+                    <img src="nan_gyi_thoke.png" alt="Mohinga"
+                        class="card-image">
+                    <span class="badge badge-green card-badge">Available</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Mohinga</h3>
+                    <div class="price mb-4" style="margin-bottom: 16px;">25 AED</div>
+                    <button class="btn btn-dark w-full">Order</button>
+                </div>
+            </div>
+
+            <!-- Item 2: Tea Leaf Salad -->
+            <div class="card card-food animate-fade-in-up delay-4">
+                <div class="card-image-wrap">
+                    <img src="tea_leaf_salad.png"
+                        alt="Tea Leaf Salad" class="card-image">
+                    <span class="badge badge-green card-badge">Available</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Tea Leaf Salad</h3>
+                    <div class="price mb-4" style="margin-bottom: 16px;">20 AED</div>
+                    <button class="btn btn-dark w-full">Order</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer container" style="margin-top: auto;">
+        <div class="footer-logo">DubaiMM</div>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 Dubai Myanmar Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+
+    <!-- Food Order Modal -->
+    <div class="modal-overlay" id="foodModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirm Food Order</h2>
+                <button class="modal-close" onclick="closeFoodModal()"><i data-lucide="x"></i></button>
+            </div>
+
+            <div class="modal-room-preview" style="align-items: center; border-bottom: none; padding-bottom: 0;">
+                <img src="nan_gyi_thoke.png" alt="Food"
+                    class="m-preview-img">
+                <div class="m-preview-info">
+                    <div class="m-preview-title">Mohinga</div>
+                    <div class="m-preview-price">25 AED</div>
+                </div>
+
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="updateQty(-1)">−</button>
+                    <span class="quantity-value" id="qtyVal">1</span>
+                    <button class="quantity-btn" onclick="updateQty(1)">+</button>
+                </div>
+            </div>
+
+            <!-- Customization Form -->
+            <div class="modal-customization-options">
+                <div class="customization-group">
+                    <label class="customization-label">Choose Fritter (Required)</label>
+                    <div class="customization-options">
+                        <label class="radio-label">
+                            <input type="radio" name="fritter" value="gourd" checked onchange="calculateTotal()">
+                            <span class="custom-radio"></span>
+                            Gourd Fritter
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="fritter" value="onion" onchange="calculateTotal()">
+                            <span class="custom-radio"></span>
+                            Onion Fritter
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="fritter" value="beans" onchange="calculateTotal()">
+                            <span class="custom-radio"></span>
+                            Beans Fritter
+                        </label>
+                    </div>
+                </div>
+
+                <div class="customization-group">
+                    <label class="customization-label">Add-ons (Optional)</label>
+                    <div class="customization-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="2" class="addon-checkbox" onchange="calculateTotal()">
+                            <span class="custom-checkbox"></span>
+                            <span class="addon-name">Extra Egg</span>
+                            <span class="addon-price">+2 AED</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="1" class="addon-checkbox" onchange="calculateTotal()">
+                            <span class="custom-checkbox"></span>
+                            <span class="addon-name">Extra Coriander</span>
+                            <span class="addon-price">+1 AED</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="3" class="addon-checkbox" onchange="calculateTotal()">
+                            <span class="custom-checkbox"></span>
+                            <span class="addon-name">Fried Fish Cake</span>
+                            <span class="addon-price">+3 AED</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="customization-group">
+                    <label class="customization-label">Special Instructions</label>
+                    <textarea class="form-textarea" placeholder="E.g., No chili, extra lime, etc." rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-rent-row">
+                <span class="modal-rent-label">Total Amount:</span>
+                <span class="modal-rent-value" id="totalAmount">25.00 AED</span>
+            </div>
+
+            <div class="modal-details-section">
+                <div class="modal-details-title">Your details to be shared with the owner:</div>
+                <div class="modal-details-card">
+                    <div class="modal-detail-item">
+                        <i data-lucide="user"></i> Mg Kaung
+                    </div>
+                    <div class="modal-detail-item">
+                        <i data-lucide="phone"></i> 09425875634
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeFoodModal()">Cancel</button>
+                <button class="btn btn-dark" onclick="openFoodSuccessModal()">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content modal-success-content">
+            <div class="success-icon-wrap">
+                <i data-lucide="check-circle"></i>
+            </div>
+            <h2 class="modal-success-title">Order Placed!</h2>
+            <p class="modal-success-desc">Your order has been sent to the owner.<br>They will prepare it soon.</p>
+            <button class="btn btn-dark w-full" onclick="closeFoodSuccessModal()">Great, Thanks!</button>
+        </div>
+    </div>
+
+    <script>
+        let qty = 1;
+        let basePrice = 25;
+
+        let currentOrderBtn = null;
+
+        function calculateTotal() {
+            let addOnTotal = 0;
+            const checkboxes = document.querySelectorAll('.addon-checkbox');
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    addOnTotal += parseFloat(cb.value);
+                }
+            });
+
+            // Total is (Base Price + Add-ons) * Quantity
+            const finalTotal = (basePrice + addOnTotal) * qty;
+            document.getElementById('totalAmount').innerText = finalTotal.toFixed(2) + ' AED';
+        }
+
+        function updateQty(change) {
+            qty += change;
+            if (qty < 1) qty = 1;
+            document.getElementById('qtyVal').innerText = qty;
+            calculateTotal();
+        }
+
+        function openFoodModal(btnElement) {
+            currentOrderBtn = btnElement;
+            qty = 1; // reset
+
+            // Uncheck all add-ons and reset radios
+            document.querySelectorAll('.addon-checkbox').forEach(cb => cb.checked = false);
+            const firstRadio = document.querySelector('input[name="fritter"]');
+            if (firstRadio) firstRadio.checked = true;
+            const textArea = document.querySelector('.form-textarea');
+            if (textArea) textArea.value = '';
+
+            updateQty(0);
+            document.getElementById('foodModal').classList.add('active');
+            lucide.createIcons();
+        }
+        function closeFoodModal() {
+            document.getElementById('foodModal').classList.remove('active');
+        }
+
+        function openFoodSuccessModal() {
+            closeFoodModal();
+            document.getElementById('successModal').classList.add('active');
+            lucide.createIcons();
+
+            if (currentOrderBtn) {
+                currentOrderBtn.innerText = "Ordered";
+                currentOrderBtn.classList.remove('btn-dark');
+                currentOrderBtn.classList.add('btn-requested');
+                currentOrderBtn.onclick = (e) => e.preventDefault();
+            }
+            localStorage.setItem('foodOrdered', 'true');
+        }
+        function closeFoodSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        // Close on click outside
+        document.getElementById('foodModal')?.addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+        document.getElementById('successModal')?.addEventListener('click', function (e) {
+            if (e.target === this) closeFoodSuccessModal();
+        });
+
+        // Attach click handlers to "Order" buttons
+        function updateFoodButtons() {
+            const orderBtns = document.querySelectorAll('.card-food .btn-dark, .card-food .btn-requested');
+            const isOrdered = localStorage.getItem('foodOrdered') === 'true';
+            const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+
+            orderBtns.forEach((btn, index) => {
+                if (isAuthenticated && isOrdered && index === 0) { // For demo purposes, we tie this to the first card
+                    btn.innerText = "Ordered";
+                    btn.classList.remove('btn-dark');
+                    btn.classList.add('btn-requested');
+                    btn.onclick = (e) => e.preventDefault();
+                } else {
+                    btn.innerText = "Order";
+                    btn.classList.remove('btn-requested');
+                    btn.classList.add('btn-dark');
+                    btn.onclick = (e) => {
+                        e.preventDefault();
+                        if (!isAuthenticated) {
+                            window.location.href = 'auth.html';
+                        } else {
+                            // Basic update to modal content based on card
+                            const card = e.target.closest('.card-food');
+                            if (card) {
+                                const title = card.querySelector('.card-title').innerText;
+                                const priceText = card.querySelector('.price').innerText;
+
+                                document.querySelector('#foodModal .m-preview-title').innerText = title;
+                                document.querySelector('#foodModal .m-preview-price').innerText = priceText;
+
+                                const img = card.querySelector('.card-image').src;
+                                document.querySelector('#foodModal .m-preview-img').src = img;
+
+                                // Parse price for calculations
+                                window.basePrice = parseInt(priceText) || 25;
+                            }
+                            openFoodModal(btn);
+                        }
+                    };
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateFoodButtons();
+
+            // Apply staggered transform correctly for menu cards
+            const currentCards = document.querySelectorAll('#menuGrid .card-food');
+            currentCards.forEach((c, idx) => {
+                if (idx % 2 !== 0 && window.innerWidth >= 768) {
+                    c.style.transform = 'translateY(40px)';
+                    c.addEventListener('mouseenter', () => c.style.transform = 'translateY(34px)');
+                    c.addEventListener('mouseleave', () => c.style.transform = 'translateY(40px)');
+                }
+            });
+        });
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'foodOrdered') {
+                updateFoodButtons();
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+
